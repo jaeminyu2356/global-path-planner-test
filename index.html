@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PATROL Path Planning Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Global Path Planning on 2D Maps</h1>
+    <p id="subtitle">SemanticKITTI seq 00 · robot radius 0.5 m · A*</p>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Placement mode">
+      <button id="modeStart" class="active" title="Shortcut: S">● Start</button>
+      <button id="modeGoal" title="Shortcut: G">● Goal</button>
+    </div>
+    <label class="field">Background
+      <select id="bgSelect"></select>
+    </label>
+    <button id="fitBtn">Fit</button>
+    <button id="clearBtn">Clear</button>
+  </div>
+</header>
+
+<main>
+  <section class="mapwrap">
+    <canvas id="view"></canvas>
+    <div class="hint" id="hint">Click the map to place <b>Start</b>, then <b>Goal</b>. Drag to pan, scroll to zoom.</div>
+    <div class="loading" id="loading"><div class="spinner"></div><span id="loadingText">Loading maps…</span></div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Result for this start / goal</h2>
+      <table class="results" id="resultTable">
+        <thead><tr><th></th><th>Method</th><th>Path</th><th>Length</th><th>vs GT</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="pair" id="pairInfo">No start / goal placed.</p>
+    </section>
+
+    <section class="card">
+      <h2>Random start / goal pairs</h2>
+      <p class="muted">Pairs are drawn uniformly at random from free space where a Ground-truth path exists. Same seed → same pairs. Success = a path is found <i>and</i> it does not cross a real GT obstacle.</p>
+      <div class="row">
+        <label class="field">N
+          <select id="randN"><option>20</option><option selected>50</option><option>100</option><option>200</option></select>
+        </label>
+        <label class="field">Seed
+          <input id="randSeed" type="number" value="2026" min="0" step="1">
+        </label>
+        <button id="randBtn" class="primary">Run</button>
+        <button id="reseedBtn" title="New random seed">New seed</button>
+      </div>
+      <table class="results" id="randTable">
+        <thead><tr><th></th><th>Method</th><th>Success</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="pairlist" id="randList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Thesis test cases (seq 00)</h2>
+      <div class="chips" id="caseChips"></div>
+    </section>
+
+    <p class="foot" id="foot"></p>
+  </aside>
+</main>
+
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
